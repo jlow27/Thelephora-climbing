@@ -1,0 +1,835 @@
+---
+title: "Thelephora2026Rmd"
+output:
+  pdf_document: default
+  html_document: default
+date: "2026-11-19"
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+
+#Libraries
+```{r}
+#core
+library(tidyverse) #includes ggplot2, dplyr, tidyr, stringr, etc
+
+#soil OTU pipeline
+library(phyloseq)
+
+#supplemental for stats
+library(emmeans)
+library(multcomp)
+library(rstatix)
+
+#supplemental for figures
+library(patchwork)
+```
+
+#Figure setup
+```{r}
+data_dir <- "/Users/josie/OneDrive/Desktop/Thelephora26_Final/Data_for_R" 
+#edit to match setup
+
+figure_theme <- function() {
+  theme_classic() +
+    theme(text = element_text(size = 18, color = "black"),
+      panel.border = element_rect(colour = "black", fill = NA, linewidth = 1))}
+
+save_figure <- function(plot, filename, width = 5, height = 6) {
+  ggsave(filename = paste0(filename, ".png"), 
+         plot = plot, width = width, height = height, dpi = 300)}
+
+proportion_summary <- function(data, variable) {
+  data %>%
+    group_by({{ variable }}) %>%
+    summarise(
+      proportion_present = mean(thelephora_presence, na.rm = TRUE),
+      n  = sum(!is.na(thelephora_presence)),
+      se = sqrt(proportion_present * (1 - proportion_present) / n), #binomial distribution
+      .groups = "drop")}
+```
+
+#Survey datasets
+```{r}
+FAB2_sp <- c("PIST", "QUAL", "QUMA", "QURU", "ACNE", "ACRU", "BEPA", 
+            "JUVI", "PIBA", "PIRE", "QUEL", "TIAM")
+
+EM_sp <- c("PIST", "QUAL", "QUMA", "QURU", "BEPA", "PIBA", "PIRE", "QUEL", "TIAM")
+
+species_labels <- c(
+  ACNE = "<i>Acer negundo</i>",
+  ACRU = "<i>Acer rubrum</i>",
+  BEPA = "<i>Betula papyrifera</i>",
+  JUVI = "<i>Juniperus virginiana</i>",
+  PIBA = "<i>Pinus banksiana</i>",
+  PIRE = "<i>Pinus resinosa</i>",
+  PIST = "<i>Pinus strobus</i>",
+  QUAL = "<i>Quercus alba</i>",
+  QUEL = "<i>Quercus ellipsoidalis</i>",
+  QUMA = "<i>Quercus macrocarpa</i>",
+  QURU = "<i>Quercus rubra</i>",
+  TIAM = "<i>Tilia americana</i>"
+)
+
+inat <- read.csv(file.path(data_dir, "iNat_Thelephora.csv")) %>%
+  filter(substrate != "", substrate != "unknown")
+
+FAB2_metadata <- read.csv(file.path(data_dir, "FAB2_metadata.csv")) %>%
+  mutate(
+    has_angio = str_detect(species_list, "Quercus|Betula|Tilia|Acer"),
+    has_gymno = str_detect(species_list, "Pinus|Juniperus"),
+    has_EM    = str_detect(species_list, "Quercus|Betula|Pinus|Tilia"),
+    has_AM    = str_detect(species_list, "Acer|Juniperus"),
+    lineage = factor(case_when(
+      has_angio & has_gymno ~ "Both",
+      has_angio             ~ "Angio",
+      has_gymno             ~ "Gymno"),
+      levels = c("Angio", "Gymno", "Both")),
+    mycorrhizal_type = factor(case_when(
+      has_EM & has_AM ~ "Both",
+      has_EM          ~ "EM",
+      has_AM          ~ "AM"),
+      levels = c("AM", "EM", "Both"))) %>% 
+  dplyr::select(-has_angio, -has_gymno, -has_AM, -has_EM, -sample_id)
+
+abundance <- read.csv(file.path(data_dir, "Abundance_survey.csv")) %>%
+  left_join(FAB2_metadata %>% dplyr::select(plot_number, species_list, lineage, mycorrhizal_type),
+    by = "plot_number") %>% 
+  mutate(substrate = factor(substrate, levels = FAB2_sp))
+
+climbing <- abundance %>%
+  filter(habit == "Climbing") %>%
+  mutate(
+    tree_mycor_type = factor(
+      case_when(
+        tree_lineage %in% c("Angiosperm EM", "Gymnosperm EM") ~ "EM",
+        tree_lineage == "AM" ~ "AM"),
+      levels = c("AM", "EM")),
+    tree_lineage = factor(
+      case_when(
+        tree_lineage == "Angiosperm EM" ~ "Angio",
+        tree_lineage == "Gymnosperm EM" ~ "Gymno",
+        substrate %in% c("ACNE","ACRU") ~ "Angio",
+        substrate == "JUVI" ~ "Gymno"),
+      levels = c("Angio", "Gymno")))
+
+Tree_Abund_by_Plot <- read.csv(file.path(data_dir, "Tree_Abund_by_Plot.csv"))
+# derived from Ratz's FAB2 script, thank you Ratz!
+
+em_per_plot <- Tree_Abund_by_Plot %>%
+  mutate(
+    EM_trees = rowSums(across(all_of(EM_sp)), na.rm = TRUE),
+    Total_trees = rowSums(across(all_of(FAB2_sp)), na.rm = TRUE),
+    EM_prop = (EM_trees / Total_trees)
+  ) %>%
+  dplyr::select(Plot, EM_trees, Total_trees, EM_prop)
+
+plot_abundance <- abundance %>%
+  group_by(plot_number, lineage, mycorrhizal_type, num_tree_sp) %>%
+  summarise(
+    total_sporocarps    = sum(num_sporocarps, na.rm = TRUE),
+    climbing_sporocarps = sum(num_sporocarps[habit == "Climbing"], na.rm = TRUE),
+    ground_sporocarps = sum(num_sporocarps[habit == "Ground"], na.rm = TRUE),
+    .groups = "drop"
+  ) %>%
+  mutate(climbing_proportion = climbing_sporocarps / total_sporocarps) %>%
+  mutate(ground_proportion = ground_sporocarps / total_sporocarps) %>%
+  left_join(em_per_plot, by = c("plot_number" = "Plot"))
+
+plot_abundance <- plot_abundance %>%
+  mutate(habit_group = case_when(
+    climbing_sporocarps > 0 & ground_sporocarps > 0 ~ "Both",
+    climbing_sporocarps > 0                         ~ "Climbing only",
+    ground_sporocarps > 0                           ~ "Ground only",
+    TRUE                                            ~ "Neither"
+  ))
+
+census <- read.csv(file.path(data_dir, "Presence_survey.csv")) %>%
+  left_join(FAB2_metadata, by = "plot_number")
+
+core30_metadata <- read.csv(file.path(data_dir, "Core30FAB2.csv"))
+core_census <- 0
+
+core_census <- core30_metadata %>%
+  inner_join(census %>% dplyr::select(plot_number, thelephora_presence), by = "plot_number")
+
+stakes <- read.csv(file.path(data_dir, "Thelephora_stake_experiment.csv")) %>%
+  left_join(FAB2_metadata, by = "plot_number")
+
+rm(Tree_Abund_by_Plot, em_per_plot)
+```
+
+#Soil datasets revised
+```{r}
+# 1. Load data and construct phyloseq object
+otu_df  <- read.csv(file.path(data_dir, "FAB2_ITS_OTU_table_QC.csv"), row.names = 1, check.names = FALSE)
+tax_df  <- read.csv(file.path(data_dir, "FAB2_ITS_tax_table_QC.csv"), row.names = 1, check.names = FALSE)
+meta_df <- read.csv(file.path(data_dir, "FAB2_ITS_metadata_QC.csv"), row.names = 1, check.names = FALSE) %>%
+  mutate(PlotID = as.character(PlotID))
+
+ps <- phyloseq(
+  otu_table(as.matrix(otu_df), taxa_are_rows = TRUE),
+  tax_table(as.matrix(tax_df)),
+  sample_data(meta_df)
+)
+
+# 2. T. terrestris OTUs: chosen by MEGA12 clustering (otu_list),
+
+all_th_otus <- as.data.frame(tax_table(ps)) %>%
+  rownames_to_column("OTU") %>%
+  filter(Genus == "Thelephora") %>%
+  mutate(total_reads = taxa_sums(ps)[OTU],
+         in_otu_list = OTU %in% otu_list) %>%
+  dplyr::arrange(desc(total_reads))
+
+otu_list <- c(
+  "OTU00774", "OTU00057", "OTU06785", "OTU07555", "OTU00293",
+  "OTU00197", "OTU08324", "OTU00244", "OTU00683", "OTU01329",
+  "OTU08529", "OTU04572", "OTU00318", "OTU06191", "OTU01660",
+  "OTU07426", "OTU03268", "OTU02127", "OTU07609", "OTU10178"
+)
+#based on MEGA12 clustering
+
+tax_all <- as.data.frame(tax_table(ps)) %>%
+  tibble::rownames_to_column("OTU")
+
+thelephora_all <- tax_all %>%
+  filter(Genus == "Thelephora") %>%
+  left_join(otu_summary, by = "OTU") %>%
+  mutate(included    = OTU %in% otu_list) %>%
+  dplyr::arrange(desc(total_reads_all_depths)) %>%
+  as_tibble()
+#all Thelephora OTUs
+
+# D2-D3 only, same depth extraction as the analysis
+sample_depth <- stringr::str_extract(colnames(otu_df), "(?<=D)[0-9]+")
+d23_samples  <- colnames(otu_df)[sample_depth %in% c("2", "3")]
+
+otu_summary <- tibble(
+  OTU = rownames(otu_df),
+  total_reads_all_depths = rowSums(otu_df),
+  reads_D2D3     = rowSums(otu_df[, d23_samples, drop = FALSE]),
+  n_samples_D2D3 = rowSums(otu_df[, d23_samples, drop = FALSE] > 0)
+)
+
+otu_table_summary <- tax_all %>%
+  filter(Genus == "Thelephora" | OTU %in% otu_list) %>%
+  left_join(otu_summary, by = "OTU") %>%
+  mutate(status = if_else(OTU %in% thelephora_otus, "Included", "Excluded")) %>%
+  dplyr::select(OTU, status, Genus, Genus_Bootstrap,
+                any_of(c("Species", "Species_Bootstrap")),
+                total_reads_all_depths, reads_D2D3, n_samples_D2D3) %>%
+  dplyr::arrange(status, desc(total_reads_all_depths)) %>%
+  as_tibble()
+
+print(otu_table_summary, n = Inf, width = Inf)
+
+otu_table_summary %>%
+  group_by(status) %>%
+  summarise(n_OTUs = n(), total_reads = sum(total_reads_all_depths),
+            reads_D2D3 = sum(reads_D2D3), .groups = "drop") %>%
+  print(width = Inf)
+
+otu_long <- otu_df %>%
+  tibble::rownames_to_column("OTU_ID") %>%
+  tidyr::pivot_longer(-OTU_ID, names_to = "Sample_ID", values_to = "Abundance") %>%
+  dplyr::mutate(
+    PlotID = stringr::str_extract(Sample_ID, "^[0-9]+"),
+    Depth  = stringr::str_extract(Sample_ID, "(?<=D)[0-9]+")
+  )
+
+thelephora_plot <- otu_long %>%
+  dplyr::filter(OTU_ID %in% thelephora_otus, Depth %in% c("2", "3")) %>%
+  dplyr::group_by(PlotID) %>%
+  dplyr::summarise(Thelephora_Abundance = sum(Abundance, na.rm = TRUE), .groups = "drop")
+
+species_list <- c(
+  QURU = "Quercus rubra", QUAL = "Quercus alba", QUMA = "Quercus macrocarpa",
+  QUEL = "Quercus ellipsoidalis", PIRE = "Pinus resinosa", PIST = "Pinus strobus",
+  PIBA = "Pinus banksiana", BEPA = "Betula papyrifera", TIAM = "Tilia americana",
+  ACNE = "Acer negundo", ACRU = "Acer rubrum", JUVI = "Juniperus virginiana"
+)
+
+thelephora_plot <- thelephora_plot %>%
+  dplyr::left_join(
+    meta_df %>% dplyr::select(PlotID, Species) %>% dplyr::distinct(PlotID, .keep_all = TRUE),
+    by = "PlotID"
+  ) %>%
+  dplyr::mutate(Species = dplyr::recode(Species, !!!species_list))
+
+# 4. Join to sporocarp census (30 core plots)
+census_join <- census %>%
+  dplyr::select(-any_of("Species")) %>%
+  dplyr::mutate(plot_number = as.character(plot_number))
+
+above_below <- thelephora_plot %>%
+  left_join(census_join, by = c("PlotID" = "plot_number")) %>%
+  mutate(
+    below     = as.integer(Thelephora_Abundance > 0),
+    above     = as.integer(thelephora_presence > 0),
+    Sporocarp = factor(thelephora_presence, levels = c(0, 1), labels = c("Absent", "Present"))
+  )
+stopifnot(nrow(above_below) == 30)
+
+# 5. Overlap categories
+overlap_df <- above_below %>%
+  filter(!is.na(treatment), !is.na(Thelephora_Abundance), !is.na(thelephora_presence)) %>%
+  mutate(above = factor(above, levels = c(0, 1), labels = c("Absent", "Present")),
+         below = factor(below, levels = c(0, 1), labels = c("Absent", "Present"))) %>%
+  count(treatment, above, below) %>%
+  complete(treatment, above, below, fill = list(n = 0))
+
+cat_df <- overlap_df %>%
+  mutate(category = case_when(
+    above == "Present" & below == "Present" ~ "Both",
+    above == "Present" & below == "Absent"  ~ "Sporocarp only",
+    above == "Absent"  & below == "Present" ~ "OTU only",
+    TRUE                                    ~ "Neither"),
+    category = factor(category, levels = c("Both", "Sporocarp only", "OTU only", "Neither")))
+
+heat_df <- above_below %>%
+  filter(!is.na(treatment), !is.na(Sporocarp), !is.na(Thelephora_Abundance)) %>%
+  group_by(treatment, Sporocarp) %>%
+  summarise(median_reads = median(Thelephora_Abundance), n = n(), .groups = "drop")
+```
+
+
+#Soil datasets
+```{r}
+
+# 2. Subset OTUs: Genus == "Thelephora" with Genus_Bootstrap >= 80,
+# Species == "terrestris" based on MEGA12 clustering
+
+otu_list <- c(
+  "OTU00774", "OTU00057", "OTU06785", "OTU07555", "OTU00293",
+  "OTU00197", "OTU08324", "OTU00244", "OTU00683", "OTU01329",
+  "OTU08529", "OTU04572", "OTU00318", "OTU06191", "OTU01660",
+  "OTU07426", "OTU03268", "OTU02127", "OTU07609", "OTU10178"
+)
+
+ps_thelephora <- subset_taxa(
+  ps,
+  Genus == "Thelephora" &
+    as.numeric(as.character(Genus_Bootstrap)) >= 80 &
+    taxa_names(ps) %in% otu_list
+)
+
+# 3. Aggregate total Thelephora sequence counts per sample
+df_counts <- data.frame(
+  Sample_ID = sample_names(ps_thelephora),
+  Total_Counts = sample_sums(ps_thelephora),
+  data.frame(sample_data(ps_thelephora))
+) %>%
+  mutate(Depth_Code = stringr::str_extract(Sample_ID, "D[1-3]"))
+
+# 4. Summarize unique OTU reads by plot, pooling depths 2-3
+
+thelephora_otus <- taxa_names(ps_thelephora)
+
+meta_df <- meta_df %>%
+  mutate(PlotID = as.character(PlotID))
+meta_join <- meta_df
+meta_join$Sample_ID <- NULL
+
+otu_long <- otu_df %>%
+  tibble::rownames_to_column("OTU_ID") %>%
+  tidyr::pivot_longer(
+    cols = -OTU_ID,
+    names_to = "Sample_ID",
+    values_to = "Abundance"
+  ) %>%
+  dplyr::mutate(
+    PlotID = stringr::str_extract(Sample_ID, "^[0-9]+"),
+    Depth = stringr::str_extract(Sample_ID, "(?<=D)[0-9]+")
+  )
+
+thelephora_plot <- otu_long %>%
+  dplyr::filter(
+    OTU_ID %in% thelephora_otus,
+    Depth != 1
+  ) %>%
+  dplyr::group_by(PlotID) %>%
+  dplyr::summarise(
+    Thelephora_Abundance = sum(Abundance, na.rm = TRUE),
+    .groups = "drop"
+  )
+
+thelephora_plot <- thelephora_plot %>%
+  dplyr::left_join(
+    meta_join %>%
+      dplyr::mutate(PlotID = as.character(PlotID)) %>%
+      dplyr::select(PlotID, Species) %>%
+      dplyr::distinct(PlotID, .keep_all = TRUE),
+    by = "PlotID"
+  )
+
+species_list <- c(
+  QURU = "Quercus rubra",
+  QUAL = "Quercus alba",
+  QUMA = "Quercus macrocarpa",
+  QUEL = "Quercus ellipsoidalis",
+  PIRE = "Pinus resinosa",
+  PIST = "Pinus strobus",
+  PIBA = "Pinus banksiana",
+  BEPA = "Betula papyrifera",
+  TIAM = "Tilia americana",
+  ACER = "Acer rubrum",
+  ACNE = "Acer negundo",
+  ACRU = "Acer rubrum",
+  JUVI = "Juniperus virginiana"
+)
+
+thelephora_plot <- thelephora_plot %>%
+  dplyr::mutate(
+    Species = recode(Species, !!!species_list)
+  )
+
+census_join <- census
+census_join$Species <- NULL
+census_join$plot_number <- as.character(census_join$plot_number)
+
+above_below <- NULL
+above_below <- thelephora_plot %>%
+  left_join(census_join, by = c("PlotID" = "plot_number"))
+
+#above_below is OTUs pooled across D2-D3 in all 30 core plots
+
+above_below <- above_below %>%
+  mutate(
+    below = as.integer(Thelephora_Abundance > 0),   
+    above = as.integer(thelephora_presence > 0)
+  ) %>%
+  mutate(Sporocarp = factor(thelephora_presence,
+                            levels = c(0, 1),
+                            labels = c("Absent", "Present")))
+# keeps track of overlap
+
+overlap_df <- above_below %>%
+  filter(!is.na(treatment), !is.na(Thelephora_Abundance), !is.na(thelephora_presence)) %>%
+  mutate(above = factor(thelephora_presence > 0,
+                        levels = c(FALSE, TRUE), labels = c("Absent", "Present")),
+         below = factor(Thelephora_Abundance > 0,
+                        levels = c(FALSE, TRUE), labels = c("Absent", "Present"))) %>%
+  count(treatment, above, below) %>%
+  complete(treatment, above, below, fill = list(n = 0))
+
+cat_df <- overlap_df %>%
+  mutate(category = case_when(
+    above == "Present" & below == "Present" ~ "Both",
+    above == "Present" & below == "Absent"  ~ "Sporocarp only",
+    above == "Absent"  & below == "Present" ~ "OTU only",
+    TRUE                                    ~ "Neither"),
+    category = factor(category,
+                      levels = c("Both", "Sporocarp only", "OTU only", "Neither"))) 
+
+heat_df <- above_below %>%
+  filter(!is.na(treatment), !is.na(Sporocarp), !is.na(Thelephora_Abundance)) %>%
+  group_by(treatment, Sporocarp) %>%
+  summarise(median_reads = median(Thelephora_Abundance), n = n(), .groups = "drop")
+```
+
+
+#Fig2
+```{r}
+plot_summ <- plot_abundance %>%
+  filter(total_sporocarps > 0) %>%
+  summarise(Climbing = mean(climbing_proportion),
+            Ground   = mean(ground_proportion),
+            n        = n(),
+            se       = sd(climbing_proportion) / sqrt(n))
+
+bar_dat <- plot_summ %>%
+  pivot_longer(c(Climbing, Ground), names_to = "habit", values_to = "proportion") %>%
+  mutate(habit = factor(habit, levels = c("Ground", "Climbing")))
+
+a <- ggplot(bar_dat, aes(x = "All plots", y = proportion, fill = habit)) +
+  geom_col(colour = "black", linewidth = 1, width = 0.4) +
+  geom_errorbar(data = plot_summ, inherit.aes = FALSE,
+                aes(x = "All plots", ymin = Climbing - se, ymax = Climbing + se),
+                width = 0.15, linewidth = 1) +
+  scale_fill_manual(values = c(Ground = "gray", Climbing = "white")) +
+  labs(x = NULL, y = "Proportion of sporocarps", fill = "Habit") +
+  figure_theme() +
+  theme(legend.position = "none")
+a
+
+climbing_truncated <- climbing %>%
+  filter(!is.na(tree_mortality), num_sporocarps >= 1)
+
+b <- ggplot(climbing_truncated,
+                   aes(x = tree_mortality, y = num_sporocarps, fill = tree_mortality)) +
+  geom_violin(draw_quantiles = 0.5, linewidth = 1) +
+  scale_y_continuous(limits = c(1, 10), breaks = seq(0, 10, 2)) +
+  scale_fill_manual(values = c("gray","white"))+
+  guides(fill = "none") +
+  labs(x = "Tree mortality", y = "Number of climbing sporocarps") +
+  figure_theme()
+b
+
+save_figure(a + b, "Fig2", width = 8, height = 5)
+```
+
+#Fig2 stats
+```{r}
+#2a
+dat <- plot_abundance %>% filter(total_sporocarps > 0)
+
+obs <- c(Climbing = sum(dat$climbing_sporocarps),
+         Ground   = sum(dat$ground_sporocarps))
+obs
+
+chisq.test(obs, p = c(0.5, 0.5)) #Pooled chi-square goodness-of-fit (H0: 50:50)
+
+#2b
+wilcox.test(num_sporocarps ~ tree_mortality, data = abundance)
+wilcox.test(num_sporocarps ~ tree_mortality, data = climbing_truncated)
+fligner.test(num_sporocarps ~ tree_mortality, data = abundance) #not reported
+```
+
+#Fig3
+```{r}
+MT_presence <- proportion_summary(census, mycorrhizal_type)
+
+a <- ggplot(MT_presence, aes(x = mycorrhizal_type, y = proportion_present)) +
+  geom_point(aes(size = n), alpha = 0.8) +
+  geom_errorbar(aes(ymin = proportion_present-se, ymax = proportion_present+se), width = 0.2) +
+  labs(x = "Mycorrhizal type", y = "Proportion of plots with sporocarps", 
+       size = "Number of plots") +
+  scale_y_continuous(limits = c(0, 1), breaks = seq(0, 1, by = 0.2)) +
+  scale_size_continuous(limits = c(0, 120), range = c(1, 8), breaks = c(15, 30, 60, 90, 120)) +  
+  figure_theme()+
+  theme(legend.position = "none")
+a
+
+lineage_presence <- proportion_summary(census, lineage)
+
+b <- ggplot(lineage_presence, aes(x = lineage, y = proportion_present)) +
+  geom_point(aes(size = n), alpha = 0.8) +
+  geom_errorbar(aes(ymin = proportion_present-se, ymax = proportion_present+se), width = 0.2) +
+  labs(x = "Tree lineage", y = "", size = "Number of plots") +
+  scale_y_continuous(limits = c(0, 1), breaks = seq(0, 1, by = 0.2)) +
+  scale_size_continuous(limits = c(0, 120), range = c(1, 8), breaks = c(15, 30, 60, 90, 120)) +  
+  figure_theme()+
+  theme(legend.position = "none", axis.text.y = element_blank(), axis.ticks.y = element_blank())
+b
+
+richness_presence <- proportion_summary(census, species_richness)
+
+c <- ggplot(richness_presence, aes(x = species_richness, y = proportion_present)) +
+  geom_point(aes(size = n), alpha = 0.8) +
+  geom_errorbar(aes(ymin = proportion_present-se, ymax = proportion_present+se), width = 0.2) +
+  labs(x = "Species richness", y = "", size = "Number of plots") +
+  scale_y_continuous(limits = c(0, 1), breaks = seq(0, 1, by = 0.2)) +
+  scale_x_continuous(limits = c(0, 12.5), breaks = seq(0, 12, by = 2)) +
+  scale_size_continuous(limits = c(0, 120), range = c(1, 8), breaks = c(15, 30, 60, 90, 120)) +  
+  figure_theme()+
+  theme(axis.text.y = element_blank(), axis.ticks.y = element_blank())
+c
+
+save_figure(a + b + c, "Fig2", width = 12, height = 5)
+
+rm(MT_presence, lineage_presence, richness_presence)
+```
+
+#Fig3 stats
+```{r}
+#3a
+MT_table <- table(census$mycorrhizal_type, census$thelephora_presence) 
+fisher.test(MT_table)
+print(pairwise_fisher_test(MT_table, p.adjust.method = "holm"))
+
+#3b
+lineage_model = glm(thelephora_presence ~ lineage, data = census, family = binomial)
+summary(lineage_model)
+emmeans(lineage_model, pairwise ~ lineage, type = "response")
+cld(emmeans(lineage_model, ~ lineage, type = "response"), 
+    Letters = letters, adjust = "holm")
+anova(lineage_model, test = "Chisq")
+
+#3c
+census$richness_f <- factor(census$species_richness)
+
+richness_model <- glm(thelephora_presence ~ richness_f,
+                      data = census, family = binomial)
+summary(richness_model)
+
+emm <- emmeans(richness_model, ~ richness_f, type = "response")
+pairs(emm, adjust = "holm")
+cld(emm, Letters = letters, adjust = "holm")
+anova(richness_model, test = "Chisq")
+
+richness_trend <- glm(thelephora_presence ~ species_richness,
+                      data = census, family = binomial)
+summary(richness_trend)
+```
+
+#Fig4
+```{r}
+a <- ggplot(climbing, aes(x = tree_mycor_type, y = num_sporocarps, fill = tree_mycor_type)) +
+  geom_violin(draw_quantiles = 0.5, linewidth = 1) +
+  scale_y_continuous(limits = c(0, 10), breaks = seq(0, 10, 2)) +
+  scale_fill_manual(values = c("white","gray"))+
+  guides(fill = "none") +
+  labs(x = "Tree mycorrhizal type", y = "Number of climbing sporocarps") +
+  figure_theme()
+a
+
+b <- ggplot(subset(climbing, !is.na(tree_lineage)),
+                   aes(x = tree_lineage, y = num_sporocarps)) +
+  geom_violin(draw_quantiles = 0.5, linewidth = 1, fill = "gray") +
+  scale_y_continuous(limits = c(0, 10), breaks = seq(0, 10, 2)) +
+  guides(fill = "none") +
+  labs(x = "Tree lineage", y = "") +
+  figure_theme()+
+    theme(axis.text.y = element_blank(), axis.ticks.y = element_blank())
+b
+
+c <- ggplot(plot_abundance, aes(x = EM_prop, y = climbing_proportion)) +
+  geom_smooth(method = "glm", method.args = list(family = quasibinomial),
+              se = TRUE, color = "gray50", fill = "gray80",
+              linewidth = 1, linetype = "dashed", alpha = 0.3) +
+  geom_point(shape = 21, fill = "black", colour = "black",
+             size = 1, stroke = 0.9) +
+  scale_x_continuous(limits = c(0.2, 1), breaks = seq(0, 1, 0.2)) +
+  scale_y_continuous(limits = c(0, 1), breaks = seq(0, 1, 0.2)) +
+  labs(x = "Proportion of EM trees in plot", y = "Proportion of sporocarps climbing") +
+  figure_theme()
+c
+
+save_figure(a + b + c, "Fig3", width = 12, height = 5)
+```
+
+#Fig 4 stats
+```{r}
+#4a
+wilcox.test(num_sporocarps ~ tree_mycor_type, data = climbing)
+
+#4b
+wilcox.test(num_sporocarps ~ tree_lineage, data = climbing)
+
+#4c
+model <- glm(cbind(climbing_sporocarps, total_sporocarps - climbing_sporocarps) ~ EM_prop,
+             data = plot_abundance, family = quasibinomial)
+summary(model)
+
+deviance(model) / df.residual(model) #shows overdispersal so quasibinomial distribution used
+
+#sp richness doesn't matter for EM prop
+model <- glm(cbind(climbing_sporocarps, total_sporocarps - climbing_sporocarps) ~ 
+             num_tree_sp, data = plot_abundance, family = quasibinomial)
+summary(model) 
+```
+
+#Fig 5
+```{r}
+a <- ggplot(cat_df, aes(x = treatment, y = n, fill = category, group = category)) +
+  geom_col(position = "fill", colour = "black", linewidth = 1) +
+  geom_text(aes(label = ifelse(n > 0, paste0("n = ", n), ""),
+                colour = ifelse(category %in% c("Both"),
+                                "white", "black")),
+            position = position_fill(vjust = 0.5),
+            size = 5, show.legend = FALSE) +
+  scale_fill_manual(values = c("Both" = "black", 
+                               "OTU only" = "gray80", "Neither" = "white"),
+                    labels = c("Both" = "Both sporocarps and OTUs", "OTU only" = "OTUs only",
+                               "Neither" = "Neither"),
+                    name = expression(italic("T. terrestris") ~ "presence")) +
+  scale_colour_identity() +
+  labs(x = "Treatment", y = "Proportion of plots") +
+  figure_theme()
+
+a
+
+
+b <- ggplot(heat_df, aes(x = treatment, y = Sporocarp, fill = median_reads + 1)) +
+  geom_tile(color = "black", linewidth = 1) +
+  geom_text(aes(label = paste0(round(median_reads), "\n(n = ", n, ")"),
+                colour = median_reads > 1),
+            size = 5, show.legend = FALSE) +
+  scale_colour_manual(values = c("TRUE" = "white", "FALSE" = "black")) +
+  scale_fill_gradient(low = "white", high = "black",
+                      name = "Median OTU reads") +
+  labs(x = "Treatment", y = "Sporocarp") +
+  figure_theme()
+b
+
+y_max <- max(above_below$Thelephora_Abundance, na.rm = TRUE)
+
+c <- ggplot(above_below, aes(x = Sporocarp,
+                               y = Thelephora_Abundance,
+                               fill = Sporocarp)) +
+  geom_violin(draw_quantiles = 0.5, linewidth = 1) +
+  scale_y_continuous(expand = expansion(mult = c(0.05, 0.15))) +
+  coord_cartesian(ylim = c(0, y_max)) +
+  scale_fill_manual(values = c("Absent" = "white", "Present" = "gray")) +
+  labs(x = "Sporocarp presence",
+       y = expression(italic("T. terrestris") ~ "OTU reads")) +
+  figure_theme() +
+  theme(legend.position = "none")
+c
+
+d <- ggplot(above_below, aes(x = treatment,
+                               y = Thelephora_Abundance,
+                               fill = treatment)) +
+  geom_violin(draw_quantiles = 0.5, linewidth = 1) +
+  scale_y_continuous(expand = expansion(mult = c(0.05, 0.15))) +
+  coord_cartesian(ylim = c(0, y_max)) +
+  scale_fill_manual(values = c("Monoculture" = "white", "Polyculture" = "gray")) +
+  labs(x = "Treatment", y = "") +
+  figure_theme() +
+  theme(legend.position = "none",
+        axis.text.y = element_blank(),
+        axis.ticks.y = element_blank())
+d
+
+fig5 <- (a | b) / (c | d) +
+  plot_layout(heights = c(1, 1), guides = "collect") +
+  theme(legend.position = "bottom")
+fig5
+
+save_figure(fig5, "Fig5", height = 12, width = 12)
+```
+
+#Fig 5 stats
+```{r}
+#5a
+tab <- xtabs(n ~ treatment + category, data = cat_df)
+tab
+fisher.test(tab)
+
+#5c
+wilcox.test(Thelephora_Abundance ~ Sporocarp, data = above_below)
+
+#5d
+wilcox.test(Thelephora_Abundance ~ treatment, data = above_below)
+
+sporo_join <- plot_abundance %>%
+  dplyr::mutate(PlotID = as.character(plot_number)) %>%
+  dplyr::select(PlotID, total_sporocarps, climbing_sporocarps, ground_sporocarps)
+
+above_below <- above_below %>%
+  dplyr::mutate(PlotID = as.character(PlotID)) %>%
+  dplyr::left_join(sporo_join, by = "PlotID")
+
+both_df <- above_below %>%
+  dplyr::filter(Sporocarp == "Present",
+                Thelephora_Abundance > 0)
+```
+
+
+#Fig S2
+```{r}
+heat_dat <- census %>%
+  filter(!is.na(lineage), !is.na(mycorrhizal_type), !is.na(thelephora_presence)) %>%
+  group_by(lineage, mycorrhizal_type) %>%
+  summarise(proportion_present = mean(thelephora_presence),
+            n = n(), .groups = "drop") %>%
+  complete(lineage, mycorrhizal_type)
+
+a <- ggplot(heat_dat, aes(x = mycorrhizal_type, y = lineage, fill = proportion_present)) +
+  geom_tile(colour = "black", linewidth = 1) +
+  geom_text(aes(label = ifelse(is.na(n), "", paste0("n = ", n)),
+                colour = proportion_present > 0.2),
+            size = 4.5, show.legend = FALSE) +
+  scale_colour_manual(values = c("TRUE" = "white", "FALSE" = "black")) +
+  scale_fill_gradient(low = "white", high = "black", limits = c(0, 0.61),
+                      name = "Proportion of plots\nwith sporocarps") +
+  labs(x = "Mycorrhizal type", y = "Lineage") +
+  figure_theme()
+a
+
+save_figure(a, "S2", width = 8, height = 5)
+```
+
+#Fig S3
+```{r}
+climbing_ord <- climbing %>%
+  mutate(substrate = reorder(substrate, num_sporocarps,
+                                    FUN = median, na.rm = TRUE))
+
+species_n <- climbing_ord %>%
+  filter(!is.na(num_sporocarps)) %>%
+  count(substrate)
+
+a <- ggplot(climbing_ord,
+            aes(x = substrate, y = num_sporocarps, fill = tree_mycor_type)) +
+  geom_boxplot(position = position_nudge(x = -0.2), width = 0.3,
+               linewidth = 1, staplewidth = 0.4) +
+  scale_fill_manual(values = c("AM" = "white","EM" = "gray50")) +
+  scale_y_continuous(limits = c(0, 10), breaks = seq(0, 10, 2)) +
+  scale_x_discrete(labels = species_labels) +
+  labs(x = "Tree species", y = "Number of climbing sporocarps", fill = "Mycorrhizal\nType") +
+  coord_flip() +
+  figure_theme() +
+  theme(axis.text.y = ggtext::element_markdown())
+a
+
+save_figure(a, "FigS3", width = 8, height = 5)
+```
+
+#FigS4 stats
+```{r}
+kruskal.test(num_sporocarps ~ substrate, data = climbing)
+```
+
+
+#Summary stats
+```{r}
+#sporocarps per plot
+
+summary(abundance$num_sporocarps)
+mean_all <- mean(abundance$num_sporocarps, na.rm = TRUE); mean_all
+se_all <- sd(abundance$num_sporocarps, na.rm = TRUE) / sqrt(sum(!is.na(abundance$num_sporocarps)))
+mean_all
+se_all
+
+summary(climbing$num_sporocarps)
+mean_climb <- mean(climbing$num_sporocarps, na.rm = TRUE)
+se_climb  <- sd(climbing$num_sporocarps, na.rm = TRUE) / sqrt(sum(!is.na(climbing$num_sporocarps)))
+mean_climb
+se_climb
+
+plot_abundance %>%
+  filter(climbing_sporocarps > 0, ground_sporocarps > 0) %>%
+  nrow()
+
+#sporocarp dimensions
+
+model <- lm(Sporocarp_height_mm ~ Sporocarp_depth_mm, data = stakes)
+summary(model)
+
+model <- lm(Sporocarp_height_mm ~ Sporocarp_depth_mm + Substrate, data = stakes)
+summary(model)
+
+mean(stakes$Sporocarp_height_mm)
+sd(stakes$Sporocarp_height_mm)/sqrt(length(stakes$Sporocarp_height_mm))
+
+mean(stakes$Sporocarp_depth_mm)
+sd(stakes$Sporocarp_depth_mm)/sqrt(length(stakes$Sporocarp_depth_mm))
+
+#inat
+
+table(inat$substrate)
+
+#core 30
+core_census %>%
+  filter(species_richness %in% c(1, 12)) %>%
+  group_by(species_richness) %>%
+  summarize(
+    n_plots = n(),
+    plots_with_sporocarps = sum(thelephora_presence, na.rm = TRUE),
+    prop_present = mean(thelephora_presence, na.rm = TRUE)
+  )
+
+#stakes
+table(stakes$mycorrhizal_type)
+table(stakes$lineage) #remove wooden stakes from final count for both
+
+#overlap in climbing vs ground vs both
+table(plot_abundance$habit_group)
+table(above_below$above)
+table(above_below$below)
+```
