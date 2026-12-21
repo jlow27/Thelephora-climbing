@@ -1,0 +1,33 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+authors:
+- family-names: "Low"
+  given-names: "Josephine S."
+- family-names: "Ratz"
+  given-names: "Andrew W."
+- family-names: "Waletski"
+  given-names: "Ashley"
+- family-names: "Peterson"
+  given-names: "Brooke A."
+- family-names: "Kennedy"
+  given-names: "Peter G."
+title: "Elevated sporocarp production by Thelephora terrestris on both host and non-host trees increases with neighboring ectomycorrhizal host density"
+version: 1.0.0
+date-released: 2026-12-21
+preferred-citation:
+  type: article
+   authors:
+  - family-names: "Low"
+    given-names: "Josephine S."
+  - family-names: "Ratz"
+    given-names: "Andrew W."
+  - family-names: "Waletski"
+    given-names: "Ashley"
+  - family-names: "Peterson"
+    given-names: "Brooke A."
+  - family-names: "Kennedy"
+    given-names: "Peter G."
+  journal: "Mycologia"
+  title: "Elevated sporocarp production by Thelephora terrestris on both host and non-host trees increases with neighboring ectomycorrhizal host density"
+  year: 2026
+  status: "in-review"
