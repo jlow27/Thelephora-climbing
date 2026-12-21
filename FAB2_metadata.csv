@@ -1,0 +1,149 @@
+sample_id,block,plot_number,species_richness,treatment,species_list
+FAB2Plot1,1,1,4,Phylogenetic-Functional Diversity,"Quercus alba, Quercus macrocarpa, Quercus rubra, Pinus strobus"
+FAB2Plot10,1,10,12,Polyculture,"Acer negundo, Acer rubrum, Betula papyrifera, Juniperus virginiana, Quercus alba, Quercus ellipsoidalis, Quercus macrocarpa, Quercus rubra, Pinus banksiana, Pinus resinosa, Pinus strobus, Tilia americana"
+FAB2Plot100,3,100,6,Random,"Acer negundo, Acer rubrum, Quercus ellipsoidalis, Pinus banksiana, Pinus strobus, Tilia americana"
+FAB2Plot101,3,101,1,Monoculture,Quercus ellipsoidalis
+FAB2Plot102,3,102,1,Monoculture,Tilia americana
+FAB2Plot103,3,103,1,Monoculture,Pinus strobus
+FAB2Plot104,3,104,4,Phylogenetic-Functional Diversity,"Betula papyrifera, Juniperus virginiana, Pinus banksiana, Tilia americana"
+FAB2Plot105,3,105,2,Phylogenetic-Functional Diversity,"Betula papyrifera, Quercus ellipsoidalis"
+FAB2Plot106,3,106,1,Monoculture,Quercus macrocarpa
+FAB2Plot107,3,107,2,Phylogenetic-Functional Diversity,"Betula papyrifera, Quercus rubra"
+FAB2Plot108,3,108,2,Phylogenetic-Functional Diversity,"Quercus macrocarpa, Quercus rubra"
+FAB2Plot109,3,109,4,Phylogenetic-Functional Diversity,"Acer negundo, Acer rubrum, Pinus resinosa, Pinus strobus"
+FAB2Plot11,1,11,2,Phylogenetic-Functional Diversity,"Quercus ellipsoidalis, Quercus macrocarpa"
+FAB2Plot110,3,110,4,Random,"Quercus macrocarpa, Pinus banksiana, Pinus resinosa, Tilia americana"
+FAB2Plot111,3,111,4,Phylogenetic-Functional Diversity,"Betula papyrifera, Juniperus virginiana, Pinus strobus, Tilia americana"
+FAB2Plot112,3,112,1,Monoculture,Acer rubrum
+FAB2Plot113,3,113,1,Monoculture,Acer negundo
+FAB2Plot114,3,114,12,Polyculture,"Acer negundo, Acer rubrum, Betula papyrifera, Juniperus virginiana, Quercus alba, Quercus ellipsoidalis, Quercus macrocarpa, Quercus rubra, Pinus banksiana, Pinus resinosa, Pinus strobus, Tilia americana"
+FAB2Plot115,3,115,2,Random,"Quercus ellipsoidalis, Pinus resinosa"
+FAB2Plot116,3,116,6,Random,"Acer negundo, Acer rubrum, Betula papyrifera, Quercus alba, Pinus banksiana, Pinus strobus"
+FAB2Plot117,3,117,2,Phylogenetic-Functional Diversity,"Acer rubrum, Juniperus virginiana"
+FAB2Plot118,3,118,2,Phylogenetic-Functional Diversity,"Pinus resinosa, Quercus alba"
+FAB2Plot119,3,119,2,Phylogenetic-Functional Diversity,"Acer negundo, Quercus rubra"
+FAB2Plot12,1,12,4,Phylogenetic-Functional Diversity,"Acer negundo, Acer rubrum, Quercus ellipsoidalis, Quercus rubra"
+FAB2Plot120,3,120,12,Polyculture,"Acer negundo, Acer rubrum, Betula papyrifera, Juniperus virginiana, Quercus alba, Quercus ellipsoidalis, Quercus macrocarpa, Quercus rubra, Pinus banksiana, Pinus resinosa, Pinus strobus, Tilia americana"
+FAB2Plot121,3,121,2,Phylogenetic-Functional Diversity,"Quercus ellipsoidalis, Quercus rubra"
+FAB2Plot122,3,122,2,Random,"Betula papyrifera, Pinus resinosa"
+FAB2Plot123,3,123,4,Random,"Quercus rubra, Pinus resinosa, Pinus strobus, Tilia americana"
+FAB2Plot124,3,124,1,Monoculture,Quercus alba
+FAB2Plot125,3,125,12,Polyculture,"Acer negundo, Acer rubrum, Betula papyrifera, Juniperus virginiana, Quercus alba, Quercus ellipsoidalis, Quercus macrocarpa, Quercus rubra, Pinus banksiana, Pinus resinosa, Pinus strobus, Tilia americana"
+FAB2Plot126,3,126,1,Monoculture,Pinus resinosa
+FAB2Plot127,3,127,4,Random,"Acer negundo, Betula papyrifera, Quercus ellipsoidalis, Pinus banksiana"
+FAB2Plot128,3,128,2,Phylogenetic-Functional Diversity,"Juniperus virginiana, Pinus banksiana"
+FAB2Plot129,3,129,1,Monoculture,Betula papyrifera
+FAB2Plot13,1,13,4,Phylogenetic-Functional Diversity,"Acer rubrum, Betula papyrifera, Quercus alba, Tilia americana"
+FAB2Plot130,2,130,6,Random,"Acer rubrum, Juniperus virginiana, Quercus rubra, Pinus banksiana, Pinus resinosa, Tilia americana"
+FAB2Plot131,2,131,2,Phylogenetic-Functional Diversity,"Acer negundo, Acer rubrum"
+FAB2Plot132,2,132,1,Monoculture,Quercus ellipsoidalis
+FAB2Plot133,2,133,4,Phylogenetic-Functional Diversity,"Betula papyrifera, Quercus macrocarpa, Pinus banksiana, Tilia americana"
+FAB2Plot134,2,134,2,Phylogenetic-Functional Diversity,"Quercus alba, Quercus rubra"
+FAB2Plot135,2,135,4,Random,"Acer negundo, Quercus macrocarpa, Pinus banksiana, Pinus strobus"
+FAB2Plot136,2,136,4,Random,"Acer negundo, Acer rubrum, Juniperus virginiana, Quercus rubra"
+FAB2Plot137,2,137,1,Monoculture,Quercus rubra
+FAB2Plot138,2,138,4,Phylogenetic-Functional Diversity,"Betula papyrifera, Juniperus virginiana, Quercus rubra, Tilia americana"
+FAB2Plot139,2,139,1,Monoculture,Quercus alba
+FAB2Plot14,1,14,4,Phylogenetic-Functional Diversity,"Quercus alba, Quercus ellipsoidalis, Quercus rubra, Tilia americana"
+FAB2Plot140,2,140,2,Phylogenetic-Functional Diversity,"Betula papyrifera, Pinus strobus"
+FAB2Plot141,2,141,1,Monoculture,Tilia americana
+FAB2Plot142,2,142,4,Phylogenetic-Functional Diversity,"Acer negundo, Quercus ellipsoidalis, Quercus macrocarpa, Pinus strobus"
+FAB2Plot143,2,143,6,Random,"Acer negundo, Acer rubrum, Betula papyrifera, Juniperus virginiana, Quercus macrocarpa, Tilia americana"
+FAB2Plot144,2,144,1,Monoculture,Quercus macrocarpa
+FAB2Plot145,2,145,1,Monoculture,Pinus strobus
+FAB2Plot146,2,146,2,Random,"Betula papyrifera, Juniperus virginiana"
+FAB2Plot147,2,147,4,Phylogenetic-Functional Diversity,"Betula papyrifera, Quercus alba, Quercus rubra, Pinus banksiana"
+FAB2Plot148,2,148,2,Phylogenetic-Functional Diversity,"Quercus alba, Quercus macrocarpa"
+FAB2Plot15,1,15,4,Random,"Acer rubrum, Juniperus virginiana, Quercus rubra, Pinus banksiana"
+FAB2Plot16,1,16,4,Phylogenetic-Functional Diversity,"Betula papyrifera, Quercus alba, Quercus ellipsoidalis, Tilia americana"
+FAB2Plot17,1,17,4,Phylogenetic-Functional Diversity,"Acer negundo, Betula papyrifera, Quercus alba, Quercus ellipsoidalis"
+FAB2Plot18,1,18,6,Random,"Betula papyrifera, Quercus macrocarpa, Quercus rubra, Pinus banksiana, Pinus strobus, Tilia americana"
+FAB2Plot19,1,19,2,Phylogenetic-Functional Diversity,"Quercus ellipsoidalis, Quercus rubra"
+FAB2Plot2,1,2,6,Random,"Acer negundo, Betula papyrifera, Quercus alba, Quercus macrocarpa, Quercus rubra, Tilia americana"
+FAB2Plot20,1,20,2,Random,"Pinus resinosa, Pinus strobus"
+FAB2Plot21,1,21,2,Phylogenetic-Functional Diversity,"Juniperus virginiana, Pinus strobus"
+FAB2Plot22,1,22,1,Monoculture,Pinus banksiana
+FAB2Plot23,1,23,4,Phylogenetic-Functional Diversity,"Acer negundo, Quercus ellipsoidalis, Quercus macrocarpa, Tilia americana"
+FAB2Plot24,1,24,4,Random,"Acer negundo, Acer rubrum, Pinus strobus, Tilia americana"
+FAB2Plot25,1,25,4,Phylogenetic-Functional Diversity,"Betula papyrifera, Juniperus virginiana, Quercus alba, Quercus ellipsoidalis"
+FAB2Plot26,1,26,2,Random,"Quercus ellipsoidalis, Quercus macrocarpa"
+FAB2Plot27,1,27,2,Random,"Acer rubrum, Quercus ellipsoidalis, Pinus banksiana, Pinus strobus"
+FAB2Plot28,1,28,4,Phylogenetic-Functional Diversity,"Quercus alba, Quercus ellipsoidalis, Quercus macrocarpa, Quercus rubra"
+FAB2Plot29,1,29,2,Phylogenetic-Functional Diversity,"Pinus banksiana, Pinus resinosa"
+FAB2Plot3,1,3,12,Polyculture,"Acer negundo, Acer rubrum, Betula papyrifera, Juniperus virginiana, Quercus alba, Quercus ellipsoidalis, Quercus macrocarpa, Quercus rubra, Pinus banksiana, Pinus resinosa, Pinus strobus, Tilia americana"
+FAB2Plot30,1,30,4,Phylogenetic-Functional Diversity,"Acer negundo, Acer rubrum, Quercus alba, Quercus ellipsoidalis"
+FAB2Plot31,1,31,2,Random,"Acer rubrum, Pinus strobus"
+FAB2Plot32,1,32,12,Polyculture,"Acer negundo, Acer rubrum, Betula papyrifera, Juniperus virginiana, Quercus alba, Quercus ellipsoidalis, Quercus macrocarpa, Quercus rubra, Pinus banksiana, Pinus resinosa, Pinus strobus, Tilia americana"
+FAB2Plot33,1,33,4,Phylogenetic-Functional Diversity,"Quercus alba, Quercus ellipsoidalis, Quercus macrocarpa, Tilia americana"
+FAB2Plot34,1,34,4,Phylogenetic-Functional Diversity,"Betula papyrifera, Quercus macrocarpa, Quercus rubra, Tilia americana"
+FAB2Plot35,1,35,2,Phylogenetic-Functional Diversity,"Quercus alba, Tilia americana"
+FAB2Plot36,1,36,4,Phylogenetic-Functional Diversity,"Quercus alba, Quercus ellipsoidalis, Quercus rubra, Pinus banksiana"
+FAB2Plot37,1,37,2,Phylogenetic-Functional Diversity,"Pinus resinosa, Tilia americana"
+FAB2Plot38,1,38,1,Monoculture,Quercus rubra
+FAB2Plot39,1,39,1,Monoculture,Acer rubrum
+FAB2Plot4,1,4,2,Random,"Betula papyrifera, Tilia americana"
+FAB2Plot40,1,40,2,Phylogenetic-Functional Diversity,"Betula papyrifera, Pinus resinosa"
+FAB2Plot41,1,41,4,Phylogenetic-Functional Diversity,"Acer negundo, Acer rubrum, Betula papyrifera, Quercus alba"
+FAB2Plot42,1,42,2,Phylogenetic-Functional Diversity,"Pinus strobus, Tilia americana"
+FAB2Plot43,1,43,1,Monoculture,Quercus macrocarpa
+FAB2Plot44,1,44,2,Phylogenetic-Functional Diversity,"Acer negundo, Betula papyrifera"
+FAB2Plot45,1,45,1,Monoculture,Acer negundo
+FAB2Plot46,1,46,2,Phylogenetic-Functional Diversity,"Quercus ellipsoidalis, Tilia americana"
+FAB2Plot47,1,47,1,Monoculture,Quercus ellipsoidalis
+FAB2Plot48,1,48,2,Phylogenetic-Functional Diversity,"Betula papyrifera, Quercus macrocarpa"
+FAB2Plot49,1,49,4,Phylogenetic-Functional Diversity,"Betula papyrifera, Quercus alba, Quercus ellipsoidalis, Quercus rubra"
+FAB2Plot5,1,5,4,Random,"Acer negundo, Acer rubrum, Quercus alba, Pinus resinosa"
+FAB2Plot50,1,50,2,Phylogenetic-Functional Diversity,"Acer negundo, Tilia americana"
+FAB2Plot51,1,51,1,Monoculture,Pinus strobus
+FAB2Plot52,1,52,6,Random,"Betula papyrifera, Juniperus virginiana, Quercus alba, Quercus ellipsoidalis, Quercus macrocarpa, Pinus banksiana"
+FAB2Plot53,1,53,1,Monoculture,Quercus alba
+FAB2Plot54,1,54,4,Phylogenetic-Functional Diversity,"Acer rubrum, Quercus ellipsoidalis, Quercus macrocarpa, Quercus rubra"
+FAB2Plot55,2,55,6,Random,"Acer negundo, Juniperus virginiana, Quercus alba, Quercus ellipsoidalis, Quercus rubra, Pinus banksiana"
+FAB2Plot56,2,56,1,Monoculture,Pinus banksiana
+FAB2Plot57,1,57,2,Phylogenetic-Functional Diversity,"Quercus rubra, Pinus banksiana"
+FAB2Plot58,1,58,1,Monoculture,Tilia americana
+FAB2Plot59,1,59,1,Monoculture,Pinus resinosa
+FAB2Plot6,1,6,2,Phylogenetic-Functional Diversity,"Quercus alba, Pinus strobus"
+FAB2Plot60,2,60,1,Monoculture,Acer rubrum
+FAB2Plot61,2,61,2,Phylogenetic-Functional Diversity,"Acer negundo, Acer rubrum"
+FAB2Plot62,1,62,2,Phylogenetic-Functional Diversity,"Quercus rubra, Pinus strobus"
+FAB2Plot63,1,63,2,Phylogenetic-Functional Diversity,"Acer rubrum, Quercus alba"
+FAB2Plot64,1,64,2,Phylogenetic-Functional Diversity,"Quercus macrocarpa, Pinus strobus"
+FAB2Plot65,1,65,2,Phylogenetic-Functional Diversity,"Acer negundo, Pinus strobus"
+FAB2Plot66,1,66,4,Phylogenetic-Functional Diversity,"Betula papyrifera, Quercus ellipsoidalis, Quercus macrocarpa, Pinus strobus"
+FAB2Plot67,2,67,2,Phylogenetic-Functional Diversity,"Quercus alba, Quercus ellipsoidalis"
+FAB2Plot68,2,68,1,Monoculture,Acer negundo
+FAB2Plot69,2,69,1,Monoculture,Juniperus virginiana
+FAB2Plot7,1,7,4,Phylogenetic-Functional Diversity,"Acer negundo, Quercus alba, Quercus ellipsoidalis, Quercus macrocarpa"
+FAB2Plot70,2,70,1,Monoculture,Pinus resinosa
+FAB2Plot71,2,71,1,Monoculture,Betula papyrifera
+FAB2Plot72,2,72,4,Phylogenetic-Functional Diversity,"Acer negundo, Quercus alba, Quercus rubra, Pinus strobus"
+FAB2Plot73,2,73,2,Random,"Juniperus virginiana, Quercus rubra"
+FAB2Plot74,2,74,4,Phylogenetic-Functional Diversity,"Acer negundo, Quercus rubra, Pinus resinosa, Tilia americana"
+FAB2Plot75,2,75,4,Random,"Acer negundo, Betula papyrifera, Quercus alba, Pinus resinosa"
+FAB2Plot76,2,76,2,Phylogenetic-Functional Diversity,"Pinus banksiana, Tilia americana"
+FAB2Plot77,2,77,2,Random,"Betula papyrifera, Quercus rubra"
+FAB2Plot78,2,78,12,Polyculture,"Acer negundo, Acer rubrum, Betula papyrifera, Juniperus virginiana, Quercus alba, Quercus ellipsoidalis, Quercus macrocarpa, Quercus rubra, Pinus banksiana, Pinus resinosa, Pinus strobus, Tilia americana"
+FAB2Plot79,2,79,4,Phylogenetic-Functional Diversity,"Acer rubrum, Quercus alba, Quercus macrocarpa, Pinus resinosa"
+FAB2Plot8,1,8,1,Monoculture,Juniperus virginiana
+FAB2Plot80,2,80,2,Phylogenetic-Functional Diversity,"Acer rubrum, Tilia americana"
+FAB2Plot81,2,81,2,Phylogenetic-Functional Diversity,"Pinus banksiana, Pinus strobus"
+FAB2Plot82,2,82,2,Phylogenetic-Functional Diversity,"Quercus alba, Quercus macrocarpa"
+FAB2Plot83,2,83,12,Polyculture,"Acer negundo, Acer rubrum, Betula papyrifera, Juniperus virginiana, Quercus alba, Quercus ellipsoidalis, Quercus macrocarpa, Quercus rubra, Pinus banksiana, Pinus resinosa, Pinus strobus, Tilia americana"
+FAB2Plot84,2,84,12,Polyculture,"Acer negundo, Acer rubrum, Betula papyrifera, Juniperus virginiana, Quercus alba, Quercus ellipsoidalis, Quercus macrocarpa, Quercus rubra, Pinus banksiana, Pinus resinosa, Pinus strobus, Tilia americana"
+FAB2Plot85,2,85,4,Phylogenetic-Functional Diversity,"Juniperus virginiana, Pinus banksiana, Pinus resinosa, Pinus strobus"
+FAB2Plot86,3,86,6,Random,"Acer rubrum, Quercus macrocarpa, Quercus rubra, Pinus banksiana, Pinus resinosa, Tilia americana"
+FAB2Plot87,3,87,4,Phylogenetic-Functional Diversity,"Quercus alba, Quercus rubra, Pinus banksiana, Pinus resinosa"
+FAB2Plot88,3,88,12,Polyculture,"Acer negundo, Acer rubrum, Betula papyrifera, Juniperus virginiana, Quercus alba, Quercus ellipsoidalis, Quercus macrocarpa, Quercus rubra, Pinus banksiana, Pinus resinosa, Pinus strobus, Tilia americana"
+FAB2Plot89,3,89,1,Monoculture,Pinus banksiana
+FAB2Plot9,1,9,1,Monoculture,Betula papyrifera
+FAB2Plot90,3,90,4,Phylogenetic-Functional Diversity,"Betula papyrifera, Quercus macrocarpa, Pinus resinosa, Pinus strobus"
+FAB2Plot91,3,91,4,Phylogenetic-Functional Diversity,"Quercus rubra, Pinus banksiana, Pinus resinosa, Pinus strobus"
+FAB2Plot92,3,92,6,Random,"Acer rubrum, Betula papyrifera, Juniperus virginiana, Quercus alba, Quercus ellipsoidalis, Tilia americana"
+FAB2Plot93,3,93,4,Phylogenetic-Functional Diversity,"Betula papyrifera, Pinus banksiana, Pinus strobus, Tilia americana"
+FAB2Plot94,3,94,4,Phylogenetic-Functional Diversity,"Betula papyrifera, Juniperus virginiana, Pinus banksiana, Pinus resinosa"
+FAB2Plot95,3,95,2,Random,"Acer negundo, Juniperus virginiana"
+FAB2Plot96,3,96,1,Monoculture,Quercus rubra
+FAB2Plot97,3,97,1,Monoculture,Juniperus virginiana
+FAB2Plot98,3,98,4,Phylogenetic-Functional Diversity,"Pinus banksiana, Pinus resinosa, Pinus strobus, Tilia americana"
+FAB2Plot99,3,99,4,Phylogenetic-Functional Diversity,"Acer rubrum, Betula papyrifera, Juniperus virginiana, Pinus strobus"

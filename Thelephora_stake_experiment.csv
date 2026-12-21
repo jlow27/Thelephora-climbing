@@ -1,0 +1,29 @@
+plot_number,Species,Treatment,Date_deployed,Tree,Stake_row_column_coord,Stake_direction,Sporocarp_depth_mm,Sporocarp_height_mm,Tree_diameter_mm,Notes,Type,Substrate
+1,"QUEL,QUMA,QURU,PIST",Both,7/29/2025,PIST,5_1,NW,1,87,13,,Tree,Conifer EM
+5,"QUAL,PIRE,ACNE,ACRU","Both, AM",7/29/2025,ACRU,2_5,SW,24,175,1.4,1.4x3.5 stems ,Tree,AM
+6,"QUAL,PIST",Both,7/24/2025,QUAL,8_8,NE,7,85,36,,Tree,Angiosperm EM
+11,"QUEL,QUMA",Oak,7/24/2025,QUEL,4_1,SW,7,109,73,,Tree,Angiosperm EM
+14,"QUAL,QUEL,QURU,TIAM","Oak, AM",7/29/2025,QUAL,10_4,NW,1,110,34,,Tree,Angiosperm EM
+16,"QUAL,QUEL,TIAM,BEPA","Oak, AM",7/29/2025,QUEL,5_2,SW,22,140,36,,Tree,Angiosperm EM
+17,"QUAL,QUEL,ACNE,BEPA","Oak, AM",7/29/2025,BEPA,7_1,NW,19,75,95,,Tree,Angiosperm EM
+18,6SR,"Both, AM",7/29/2025,TIAM,9_5,NW,13,48,86,Stakes not on side with sporocarp,Tree,Angiosperm EM
+36,"QUAL,QUEL,QURU,PIBA",Both,7/24/2025,QUEL,1_3,SW,51,155,2.6,"2.6x2 stems, Facing away from center of plot mistakenly, originally thought to be in 19",Tree,Angiosperm EM
+20,"PIRE,PIST",Pine,7/24/2025,PIRE,10_1,NE,8,134,23,,Tree,Conifer EM
+29,"PIBA,PIRE",Pine,7/25/2025,PIBA,9_10,NE,18,75,127,,Tree,Conifer EM
+49,"QUAL,QUEL,QURU,BEPA","Oak, AM",7/29/2025,QUAL,6_1,SW,21,108,42,,Tree,Angiosperm EM
+56,PIBA,Pine,7/24/2025,PIBA,6_2,NE,6,102,109,,Tree,Conifer EM
+57,"PIBA,QURU",Both,7/24/2025,QURU,6_3,NE,18,101,22,,Tree,Angiosperm EM
+62,"PIST,QURU",Both,7/24/2025,QURU,4_6,SE,24,52,63,Not pointing towards center of plot because too many roots,Tree,Angiosperm EM
+63,"ACRU,QUEL","Oak, AM",7/24/2025,QUAL,6_10,NW,19,150,72,,Tree,Angiosperm EM
+64,"PIST,QUMA",Both,7/24/2025,QUMA,6_6,NW,9,90,23,23x2 stems,Tree,Angiosperm EM
+67,"QUEL,QUAL",Oak,7/24/2025,QUEL,2_1,SW,6,84,46,,Tree,Angiosperm EM
+90,"PIRE, PIST, QUMA, BEPA","Both, AM",8/1/2025,QUMA,2_3,SE,8,54,22,,Tree,Angiosperm EM
+103,PIST,Pine,8/1/2025,PIST,4_10,SW,2,9,78,,Tree,Conifer EM
+109,"PIRE,PIST,ACNE,ACRU","Pine, AM",8/1/2025,ACNE,8_6,NW,11,94,14,,Tree,AM
+116,6SR,"Both, AM",8/1/2025,ACRU,9_10,NW,13,51,13,,Tree,AM
+118,"PIRE,QUAL",Both,8/1/2025,QUAL,8_7,NE,7,86,81,,Tree,Angiosperm EM
+130,6SR,"Both, AM",7/25/2025,ACRU,2_5,SE,66,70,13,13x4 stems,Tree,AM
+136,"QURU,ACNE,ACRU,JUVI","Oak, AM",8/1/2025,JUVI,10_2,NE,37,195,58,,Tree,AM
+140,"PIST,BEPA","Pine, AM",8/1/2025,BEPA,2_5,SW,36,122,67,,Tree,Angiosperm EM
+118,,,,QUAL,,,7.19,11.18,,,Stake,Wooden stake
+103,,,,PIST,,,4.95,3.73,,,Stake,Wooden stake

@@ -1,0 +1,144 @@
+plot_number,num_tree_sp,type,habit,substrate,num_sporocarps,tree_mortality,tree_lineage
+11,2,Angiosperm EM,Ground,Ground,5,NA,NA
+11,2,Angiosperm EM,Climbing,QUEL,4,Alive,Angiosperm EM
+11,2,Angiosperm EM,Climbing,QUMA,8,Alive,Angiosperm EM
+19,2,Angiosperm EM,Ground,Ground,4,NA,Angiosperm EM
+19,2,Angiosperm EM,Climbing,QUEL,4,Alive,Angiosperm EM
+19,2,Angiosperm EM,Climbing,QURU,3,Alive,Angiosperm EM
+20,2,Gymnosperm EM,Ground,Ground,8,NA,NA
+20,2,Gymnosperm EM,Climbing,PIST,1,Alive,Gymnosperm EM
+20,2,Gymnosperm EM,Climbing,PIRE,0,NA,Gymnosperm EM
+29,2,Gymnosperm EM,Ground,Ground,0,NA,Gymnosperm EM
+29,2,Gymnosperm EM,Climbing,PIBA,8,Alive,Gymnosperm EM
+29,2,Gymnosperm EM,Climbing,PIRE,2,Alive,Gymnosperm EM
+14,4,Angiosperm EM,Ground,Ground,6,NA,NA
+14,4,Angiosperm EM,Climbing,QUAL,1,Alive,Angiosperm EM
+14,4,Angiosperm EM,Climbing,QUEL,0,NA,Angiosperm EM
+14,4,Angiosperm EM,Climbing,QURU,0,NA,Angiosperm EM
+14,4,Angiosperm EM,Climbing,TIAM,0,NA,Angiosperm EM
+16,4,Angiosperm EM,Ground,Ground,1,NA,NA
+16,4,Angiosperm EM,Climbing,BEPA,7,Alive,Angiosperm EM
+16,4,Angiosperm EM,Climbing,QUAL,2,Alive,Angiosperm EM
+16,4,Angiosperm EM,Climbing,QUEL,5,Alive,Angiosperm EM
+16,4,Angiosperm EM,Climbing,TIAM,0,NA,Angiosperm EM
+109,4,Gymnosperm EM_AM,Ground,Ground,17,NA,NA
+109,4,Gymnosperm EM_AM,Climbing,ACNE,3,Alive,AM
+109,4,Gymnosperm EM_AM,Climbing,PIRE,2,Alive,Gymnosperm EM
+109,4,Gymnosperm EM_AM,Climbing,ACRU,1,Alive,AM
+109,4,Gymnosperm EM_AM,Climbing,PIST,0,Alive,Gymnosperm EM
+140,2,Angiosperm EM_Gymnosperm EM,Ground,Ground,0,NA,NA
+140,2,Angiosperm EM_Gymnosperm EM,Climbing,BEPA,4,Alive,Angiosperm EM
+140,2,Angiosperm EM_Gymnosperm EM,Climbing,PIST,0,NA,Gymnosperm EM
+6,2,Angiosperm EM_Gymnosperm EM,Ground,Ground,2,NA,NA
+6,2,Angiosperm EM_Gymnosperm EM,Climbing,PIST,3,Alive,Gymnosperm EM
+6,2,Angiosperm EM_Gymnosperm EM,Climbing,QUMA,7,Alive,Angiosperm EM
+62,2,Angiosperm EM_Gymnosperm EM,Ground,Ground,22,NA,NA
+62,2,Angiosperm EM_Gymnosperm EM,Climbing,QURU,2,Alive,Angiosperm EM
+62,2,Angiosperm EM_Gymnosperm EM,Climbing,QURU,2,Dead,Angiosperm EM
+62,2,Angiosperm EM_Gymnosperm EM,Climbing,PIST,1,Dead,Gymnosperm EM
+18,6,Angiosperm EM_Gymnosperm EM,Ground,Ground,5,NA,NA
+18,6,Angiosperm EM_Gymnosperm EM,Climbing,PIBA,2,Alive,Gymnosperm EM
+18,6,Angiosperm EM_Gymnosperm EM,Climbing,TIAM,1,Alive,Angiosperm EM
+18,6,Angiosperm EM_Gymnosperm EM,Climbing,BEPA,0,NA,Angiosperm EM
+18,6,Angiosperm EM_Gymnosperm EM,Climbing,QURU,0,NA,Angiosperm EM
+18,6,Angiosperm EM_Gymnosperm EM,Climbing,PIST,0,Alive,Gymnosperm EM
+18,6,Angiosperm EM_Gymnosperm EM,Climbing,QUMA,0,NA,Angiosperm EM
+66,4,All,Ground,Ground,4,NA,NA
+66,4,All,Climbing,BEPA,7,Alive,Angiosperm EM
+66,4,All,Climbing,BEPA,2,Dead,Angiosperm EM
+66,4,All,Climbing,PIST,6,Alive,Gymnosperm EM
+66,4,All,Climbing,ACRU,3,Alive,AM
+66,4,All,Climbing,QUMA,2,Alive,Angiosperm EM
+66,4,All,Climbing,QUMA,2,Dead,Angiosperm EM
+66,4,All,Climbing,QUEL,1,Dead,Angiosperm EM
+57,2,Angiosperm EM_Gymnosperm EM,Ground,Ground,23,NA,NA
+57,2,Angiosperm EM_Gymnosperm EM,Climbing,PIBA,4,Alive,Gymnosperm EM
+57,2,Angiosperm EM_Gymnosperm EM,Climbing,QURU,3,Alive,Angiosperm EM
+57,2,Angiosperm EM_Gymnosperm EM,Climbing,QURU,2,Dead,Angiosperm EM
+136,4,Angiosperm EM_AM,Ground,Ground,4,NA,NA
+136,4,Angiosperm EM_AM,Climbing,QURU,1,Alive,Angiosperm EM
+136,4,Angiosperm EM_AM,Climbing,QURU,2,Dead,Angiosperm EM
+136,4,Angiosperm EM_AM,Climbing,JUVI,1,Alive,AM
+136,4,Angiosperm EM_AM,Climbing,JUVI,1,Dead,AM
+136,4,Angiosperm EM_AM,Climbing,ACRU,1,Alive,AM
+136,4,Angiosperm EM_AM,Climbing,ACNE,0,Alive,AM
+1,4,Gymnosperm EM_AM,Ground,Ground,5,NA,NA
+1,4,Gymnosperm EM_AM,Climbing,QUAL,0,Alive,Angiosperm EM
+1,4,Gymnosperm EM_AM,Climbing,QUMA,1,Alive,Angiosperm EM
+1,4,Gymnosperm EM_AM,Climbing,QURU,1,Alive,Angiosperm EM
+1,4,Gymnosperm EM_AM,Climbing,PIST,0,Alive,Gymnosperm EM
+5,4,Gymnosperm EM_AM,Ground,Ground,6,NA,NA
+5,4,Gymnosperm EM_AM,Climbing,ACNE,1,Alive,AM
+5,4,Gymnosperm EM_AM,Climbing,ACNE,1,Dead,AM
+5,4,Gymnosperm EM_AM,Climbing,ACRU,1,Alive,AM
+5,4,Gymnosperm EM_AM,Climbing,ACRU,1,Dead,AM
+5,4,Gymnosperm EM_AM,Climbing,QUAL,1,Alive,Angiosperm EM
+5,4,Gymnosperm EM_AM,Climbing,PIRE,1,Alive,Gymnosperm EM
+17,4,Angiosperm EM_AM,Ground,Ground,1,NA,NA
+17,4,Angiosperm EM_AM,Climbing,ACNE,0,Alive,AM
+17,4,Angiosperm EM_AM,Climbing,BEPA,5,Alive,Angiosperm EM
+17,4,Angiosperm EM_AM,Climbing,QUAL,2,Alive,Angiosperm EM
+17,4,Angiosperm EM_AM,Climbing,QUEL,3,Alive,Angiosperm EM
+36,4,Gymnosperm EM,Ground,Ground,5,NA,NA
+36,4,Gymnosperm EM,Climbing,QUAL,3,Alive,Angiosperm EM
+36,4,Gymnosperm EM,Climbing,QUEL,0,Alive,Angiosperm EM
+36,4,Gymnosperm EM,Climbing,QURU,2,Alive,Angiosperm EM
+36,4,Gymnosperm EM,Climbing,PIBA,0,Alive,Gymnosperm EM
+49,4,Angiosperm EM,Ground,Ground,0,NA,NA
+49,4,Angiosperm EM,Climbing,BEPA,2,Alive,Angiosperm EM
+49,4,Angiosperm EM,Climbing,QUAL,1,Alive,Angiosperm EM
+49,4,Angiosperm EM,Climbing,QUEL,1,Alive,Angiosperm EM
+49,4,Angiosperm EM,Climbing,QURU,0,Alive,Angiosperm EM
+56,1,Gymnosperm EM,Ground,Ground,2,NA,NA
+56,1,Gymnosperm EM,Climbing,PIBA,7,Alive,Gymnosperm EM
+63,2,Angiosperm EM_AM,Ground,Ground,17,NA,NA
+63,2,Angiosperm EM_AM,Climbing,ACRU,0,Alive,AM
+63,2,Angiosperm EM_AM,Climbing,QUAL,4,Alive,Angiosperm EM
+64,2,Gymnosperm EM_AM,Ground,Ground,12,NA,NA
+64,2,Gymnosperm EM_AM,Climbing,QUMA,1,Alive,Angiosperm EM
+64,2,Gymnosperm EM_AM,Climbing,QUMA,1,Dead,Angiosperm EM
+64,2,Gymnosperm EM_AM,Climbing,PIST,0,Alive,Gymnosperm EM
+67,2,Angiosperm EM,Ground,Ground,0,NA,NA
+67,2,Angiosperm EM,Climbing,QUAL,0,Alive,Angiosperm EM
+67,2,Angiosperm EM,Climbing,QUEL,2,Alive,Angiosperm EM
+90,4,Gymnosperm EM,Ground,Ground,3,NA,NA
+90,4,Gymnosperm EM,Climbing,BEPA,3,Alive,Angiosperm EM
+90,4,Gymnosperm EM,Climbing,QUMA,1,Alive,Angiosperm EM
+90,4,Gymnosperm EM,Climbing,PIRE,0,Alive,Gymnosperm EM
+90,4,Gymnosperm EM,Climbing,PIST,0,Alive,Gymnosperm EM
+103,1,Gymnosperm EM,Ground,Ground,5,NA,NA
+103,1,Gymnosperm EM,Climbing,PIST,7,Alive,Gymnosperm EM
+109,4,Gymnosperm EM_AM,Ground,Ground,16,NA,NA
+109,4,Gymnosperm EM_AM,Climbing,ACNE,2,Alive,AM
+109,4,Gymnosperm EM_AM,Climbing,ACNE,1,Dead,AM
+109,4,Gymnosperm EM_AM,Climbing,ACRU,0,Alive,AM
+109,4,Gymnosperm EM_AM,Climbing,PIRE,0,Alive,Gymnosperm EM
+109,4,Gymnosperm EM_AM,Climbing,PIST,0,Alive,Gymnosperm EM
+116,6,Gymnosperm EM_AM,Ground,Ground,11,NA,NA
+116,6,Gymnosperm EM_AM,Climbing,ACNE,0,Alive,AM
+116,6,Gymnosperm EM_AM,Climbing,ACRU,1,Alive,AM
+116,6,Gymnosperm EM_AM,Climbing,BEPA,0,Alive,Angiosperm EM
+116,6,Gymnosperm EM_AM,Climbing,QUAL,1,Alive,Angiosperm EM
+116,6,Gymnosperm EM_AM,Climbing,PIBA,0,Alive,Gymnosperm EM
+116,6,Gymnosperm EM_AM,Climbing,PIST,0,Alive,Gymnosperm EM
+118,2,Gymnosperm EM,Ground,Ground,4,NA,NA
+118,2,Gymnosperm EM,Climbing,PIRE,4,Alive,Gymnosperm EM
+118,2,Gymnosperm EM,Climbing,PIRE,1,Dead,Gymnosperm EM
+118,2,Gymnosperm EM,Climbing,QUAL,2,Alive,Angiosperm EM
+130,6,Gymnosperm EM_AM,Ground,Ground,15,NA,NA
+130,6,Gymnosperm EM_AM,Climbing,ACRU,1,Alive,AM
+130,6,Gymnosperm EM_AM,Climbing,JUVI,0,Alive,AM
+130,6,Gymnosperm EM_AM,Climbing,QURU,0,Alive,Angiosperm EM
+130,6,Gymnosperm EM_AM,Climbing,PIBA,4,Alive,Gymnosperm EM
+130,6,Gymnosperm EM_AM,Climbing,PIRE,1,Alive,Gymnosperm EM
+130,6,Gymnosperm EM_AM,Climbing,TIAM,1,Alive,Angiosperm EM
+143,6,Angiosperm EM_AM,Ground,Ground,4,NA,NA
+143,6,Angiosperm EM_AM,Climbing,ACNE,0,Alive,AM
+143,6,Angiosperm EM_AM,Climbing,ACRU,0,Alive,AM
+143,6,Angiosperm EM_AM,Climbing,BEPA,0,Alive,Angiosperm EM
+143,6,Angiosperm EM_AM,Climbing,JUVI,0,Alive,AM
+143,6,Angiosperm EM_AM,Climbing,QUMA,0,Alive,Angiosperm EM
+143,6,Angiosperm EM_AM,Climbing,TIAM,0,Alive,Angiosperm EM
+19,2,Angiosperm EM,Ground,Ground,2,NA,NA
+19,2,Angiosperm EM,Climbing,QUEL,1,Alive,Angiosperm EM
+19,2,Angiosperm EM,Climbing,QURU,3,Alive,Angiosperm EM
